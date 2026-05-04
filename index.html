@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. JOHN — Smithfield, London</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1714;
+    --smoke: #8C8680;
+    --rust: #9B3A1C;
+    --bone: #E8E0D0;
+    --charcoal: #2E2A26;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(26,23,20,0.12);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(26,23,20,0.08); }
+  .nav-logo {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-reserve {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.6rem 1.4rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-reserve:hover { background: var(--rust); }
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: rgba(26,23,20,0.15);
+  }
+  .hero-year {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 2rem;
+  }
+  .hero-title {
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rust); }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--smoke);
+    line-height: 1.75;
+    max-width: 420px;
+    margin-bottom: 3rem;
+    font-style: italic;
+  }
+  .hero-badges { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .badge {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(26,23,20,0.25);
+    color: var(--smoke);
+  }
+  .hero-right {
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+  }
+  .hero-art {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-art svg { width: 65%; height: 65%; opacity: 0.85; }
+  .hero-caption {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(232,224,208,0.4);
+    text-align: right;
+  }
+  section { padding: 7rem 5rem; }
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(26,23,20,0.15);
+    max-width: 80px;
+  }
+  .section-heading {
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .philosophy {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 8rem 5rem;
+  }
+  .philosophy .section-label { color: rgba(232,224,208,0.4); }
+  .philosophy .section-label::after { background: rgba(232,224,208,0.15); }
+  .philosophy .section-heading { color: var(--cream); font-style: italic; }
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 4rem;
+  }
+  .philosophy-text p {
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: rgba(232,224,208,0.8);
+    margin-bottom: 1.5rem;
+  }
+  .philosophy-quote {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 3rem;
+    border-left: 1px solid rgba(232,224,208,0.15);
+  }
+  .quote-mark {
+    font-size: 6rem;
+    line-height: 0.5;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .quote-text {
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .quote-attr {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(232,224,208,0.4);
+  }
+  .menu-section { background: var(--cream); }
+  .menu-note {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--smoke);
+    margin-bottom: 3.5rem;
+  }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .menu-col { padding-right: 4rem; }
+  .menu-col:last-child { padding-right: 0; padding-left: 4rem; border-left: 1px solid rgba(26,23,20,0.12); }
+  .menu-col-title {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(26,23,20,0.12);
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(26,23,20,0.06);
+  }
+  .menu-item-name { font-size: 1.05rem; }
+  .menu-item-price {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.82rem;
+    color: var(--smoke);
+    white-space: nowrap;
+    margin-left: 1rem;
+  }
+  .menu-item-desc {
+    font-size: 0.85rem;
+    color: var(--smoke);
+    font-style: italic;
+    margin-top: 0.2rem;
+  }
+  .menu-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(26,23,20,0.12);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--smoke);
+    line-height: 2;
+  }
+  .locations-section { background: var(--bone); }
+  .locations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 3.5rem;
+    border: 1px solid rgba(26,23,20,0.15);
+  }
+  .location-card {
+    padding: 2.5rem;
+    border-right: 1px solid rgba(26,23,20,0.15);
+  }
+  .location-card:last-child { border-right: none; }
+  .location-number {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--smoke);
+    margin-bottom: 1.5rem;
+  }
+  .location-name { font-size: 1.6rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .location-address {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: var(--smoke);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+  .location-hours {
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .location-tel {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+    text-decoration: none;
+  }
+  .reserve-section {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 9rem 5rem;
+  }
+  .reserve-section .section-label {
+    color: rgba(232,224,208,0.35);
+    justify-content: center;
+  }
+  .reserve-section .section-label::after { display: none; }
+  .reserve-section .section-heading {
+    color: var(--cream);
+    font-style: italic;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+  }
+  .reserve-sub {
+    font-size: 1rem;
+    color: rgba(232,224,208,0.5);
+    font-style: italic;
+    margin-bottom: 3.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .reserve-btn {
+    display: inline-block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1.1rem 3rem;
+    background: transparent;
+    border: 1px solid rgba(232,224,208,0.4);
+    color: var(--cream);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    margin: 0 0.75rem;
+  }
+  .reserve-btn:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .reserve-btn.primary { background: var(--rust); border-color: var(--rust); color: var(--cream); }
+  .reserve-btn.primary:hover { background: #7A2D14; border-color: #7A2D14; }
+  footer {
+    background: var(--charcoal);
+    color: rgba(232,224,208,0.45);
+    padding: 3.5rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  footer a { color: rgba(232,224,208,0.45); text-decoration: none; }
+  footer a:hover { color: rgba(232,224,208,0.8); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-social { display: flex; gap: 1.5rem; }
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">St. JOHN</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#locations">Locations</a></li>
+  </ul>
+  <a href="#reserve" class="nav-reserve">Reserve a Table</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-year">Est. 1994 · Smithfield, London · Michelin ★</p>
+    <h1 class="hero-title">Nose<br>to <em>Tail</em><br>Eating</h1>
+    <p class="hero-desc">Where every part of the animal is honoured. A smokehouse turned shrine to forgotten cuts, traditional British flavour, and the honest joy of eating.</p>
+    <div class="hero-badges">
+      <span class="badge">Michelin Star</span>
+      <span class="badge">Top 50 World</span>
+      <span class="badge">Best British London</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-art">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="210" width="180" height="30" rx="4" fill="#5C4A32"/>
+        <rect x="65" y="205" width="170" height="15" rx="3" fill="#7A6445"/>
+        <ellipse cx="150" cy="170" rx="55" ry="28" fill="#C8B89A" stroke="#A09070" stroke-width="1.5"/>
+        <ellipse cx="150" cy="170" rx="38" ry="18" fill="#2E2A26"/>
+        <ellipse cx="150" cy="170" rx="30" ry="12" fill="#8B4A20" opacity="0.9"/>
+        <ellipse cx="150" cy="168" rx="20" ry="7" fill="#AA5F28" opacity="0.8"/>
+        <ellipse cx="95" cy="170" rx="22" ry="30" fill="#C8B89A" stroke="#A09070" stroke-width="1"/>
+        <ellipse cx="205" cy="170" rx="22" ry="30" fill="#C8B89A" stroke="#A09070" stroke-width="1"/>
+        <ellipse cx="95" cy="170" rx="15" ry="22" fill="#D4C4AA"/>
+        <ellipse cx="205" cy="170" rx="15" ry="22" fill="#D4C4AA"/>
+        <circle cx="130" cy="195" r="6" fill="#4A7C3F" opacity="0.9"/>
+        <circle cx="142" cy="193" r="5" fill="#3D6B35" opacity="0.9"/>
+        <circle cx="155" cy="195" r="6" fill="#4A7C3F" opacity="0.9"/>
+        <circle cx="167" cy="193" r="5" fill="#3D6B35" opacity="0.9"/>
+        <circle cx="135" cy="162" r="2" fill="rgba(232,224,208,0.6)"/>
+        <circle cx="155" cy="158" r="1.5" fill="rgba(232,224,208,0.5)"/>
+        <circle cx="165" cy="165" r="2" fill="rgba(232,224,208,0.6)"/>
+        <text x="150" y="278" text-anchor="middle" font-family="'Courier Prime', monospace" font-size="9" letter-spacing="3" fill="rgba(232,224,208,0.25)">ROAST BONE MARROW</text>
+      </svg>
+    </div>
+    <div class="hero-caption">Roast Bone Marrow &<br>Parsley Salad — £16</div>
+  </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="section-label">Our Story</div>
+  <h2 class="section-heading">A Devotion to the<br>Whole Animal</h2>
+  <div class="philosophy-grid">
+    <div class="philosophy-text fade-up">
+      <p>Opened in October 1994 by Fergus Henderson, Trevor Gulliver, and Jon Spiteri in a former bacon smoke-house on St John Street, this restaurant has spent thirty years championing what others discarded.</p>
+      <p>Under Henderson's guiding hand, the kitchen has reclaimed forgotten cuts — trotters, hearts, ears, tails — and returned them to the table with dignity, simplicity, and profound flavour.</p>
+      <p>The menu changes daily, dictated by what is best, freshest, and most honest. Seasonality is not a marketing phrase here — it is the entire point.</p>
+    </div>
+    <div class="philosophy-quote fade-up">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">If you're going to kill the animal, it seems only polite to use the whole thing.</p>
+      <p class="quote-attr">— Fergus Henderson, Head Chef</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-label">Today's Menu</div>
+  <h2 class="section-heading">The Daily Board</h2>
+  <p class="menu-note">Menus change daily · Available from 12:00 noon for Lunch · 6:00pm for Supper</p>
+  <div class="menu-grid fade-up">
+    <div class="menu-col">
+      <div class="menu-col-title">Starters & Small Plates</div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Roast Bone Marrow & Parsley Salad</div>
+          <div class="menu-item-desc">On toast, with capers & shallots</div>
+        </div>
+        <span class="menu-item-price">£16</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Smoked Sprats</div>
+          <div class="menu-item-desc">With horseradish & sourdough</div>
+        </div>
+        <span class="menu-item-price">£12</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Pig's Ear & Chicory</div>
+          <div class="menu-item-desc">Crisp, warm, dressed in mustard</div>
+        </div>
+        <span class="menu-item-price">£13</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Duck Hearts on Toast</div>
+          <div class="menu-item-desc">With watercress & anchovy butter</div>
+        </div>
+        <span class="menu-item-price">£15</span>
+      </div>
+      <div class="menu-col-title" style="margin-top:2.5rem;">Sides</div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Potatoes & Greens</div></div>
+        <span class="menu-item-price">£6</span>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Seasonal Green Salad</div></div>
+        <span class="menu-item-price">£7</span>
+      </div>
+    </div>
+    <div class="menu-col">
+      <div class="menu-col-title">Mains</div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Ox Liver & Bacon</div>
+          <div class="menu-item-desc">Mashed potato, crispy shallots</div>
+        </div>
+        <span class="menu-item-price">£26</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Braised Kid, Fennel & Green Sauce</div>
+          <div class="menu-item-desc">Slow-cooked, herb-dressed</div>
+        </div>
+        <span class="menu-item-price">£32</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Red Mullet & Aioli</div>
+          <div class="menu-item-desc">With grilled leeks</div>
+        </div>
+        <span class="menu-item-price">£28</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Faggots & Peas</div>
+          <div class="menu-item-desc">A Fergus classic, always</div>
+        </div>
+        <span class="menu-item-price">£24</span>
+      </div>
+      <div class="menu-col-title" style="margin-top:2.5rem;">Puddings</div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Warm Madeleines</div>
+          <div class="menu-item-desc">Half a dozen — for the journey home</div>
+        </div>
+        <span class="menu-item-price">£8</span>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Eccles Cake & Lancashire Cheese</div></div>
+        <span class="menu-item-price">£10</span>
+      </div>
+    </div>
+  </div>
+  <div class="menu-footer fade-up">
+    A 12.5% discretionary service charge is added to all bills · Fully distributed to the team<br>
+    Corkage: £32 per bottle · £42 sparkling or dessert wines · £64 magnums<br>
+    Menus available online from 11:00am (lunch) and 5:00pm (supper)
+  </div>
+</section>
+
+<section class="locations-section" id="locations">
+  <div class="section-label">Find Us</div>
+  <h2 class="section-heading">Three Tables in London</h2>
+  <div class="locations-grid fade-up">
+    <div class="location-card">
+      <div class="location-number">01 / Flagship</div>
+      <div class="location-name">Smithfield</div>
+      <div class="location-address">26 St John Street<br>Smithfield<br>London EC1M 4AY</div>
+      <div class="location-hours">Mon–Sat: 12pm–3pm & 6pm–10:30pm<br>Closed Sunday</div>
+      <a href="tel:02072510848" class="location-tel">020 7251 0848</a>
+    </div>
+    <div class="location-card">
+      <div class="location-number">02</div>
+      <div class="location-name">Marylebone</div>
+      <div class="location-address">68 Marylebone Lane<br>Marylebone<br>London W1U 2PF</div>
+      <div class="location-hours">Mon–Sat: 12pm–3pm & 6pm–10pm<br>Closed Sunday</div>
+      <a href="tel:02039725157" class="location-tel">020 3972 5157</a>
+    </div>
+    <div class="location-card">
+      <div class="location-number">03 / Bakery</div>
+      <div class="location-name">Bread & Wine</div>
+      <div class="location-address">94–96 Commercial Street<br>Spitalfields<br>London E1 6LZ</div>
+      <div class="location-hours">Mon–Fri: 9am–11pm<br>Sat–Sun: 10am–11pm</div>
+      <a href="tel:02072510848" class="location-tel">020 7251 0848</a>
+    </div>
+  </div>
+</section>
+
+<section class="reserve-section" id="reserve">
+  <div class="section-label">Reservations</div>
+  <h2 class="section-heading">Come and Eat With Us</h2>
+  <p class="reserve-sub">Tables are available for lunch and supper. Private dining accommodates up to 16 guests. For larger parties and private hire, contact us directly.</p>
+  <div>
+    <a href="mailto:reservations@stjohnrestaurant.com" class="reserve-btn primary">Book a Table</a>
+    <a href="mailto:amelie@stjohnrestaurant.com" class="reserve-btn">Private Dining</a>
+  </div>
+  <p style="margin-top:3rem; font-family:'Courier Prime',monospace; font-size:0.68rem; letter-spacing:0.15em; color:rgba(232,224,208,0.3); text-transform:uppercase;">reservations@stjohnrestaurant.com</p>
+</section>
+
+<footer>
+  <span>© 2026 St. JOHN Restaurant</span>
+  <div class="footer-links">
+    <a href="#">Careers</a>
+    <a href="#">Journal</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+  <div class="footer-social">
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
